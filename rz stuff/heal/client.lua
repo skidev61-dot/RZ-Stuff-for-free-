@@ -1,0 +1,13 @@
+RegisterNetEvent('redzone:heal')
+AddEventHandler('redzone:heal', function()
+    local playerPed = PlayerPedId()
+    SetEntityHealth(playerPed, GetEntityMaxHealth(playerPed))
+    TriggerEvent('ox_lib:notify', {type = 'success', description = 'You have been healed!'})
+end)
+
+RegisterNetEvent('redzone:armour')
+AddEventHandler('redzone:armour', function()
+    local playerPed = PlayerPedId()
+    SetPedArmour(playerPed, 100)
+    TriggerEvent('ox_lib:notify', {type = 'success', description = 'Your armour has been restored!'})
+end)
